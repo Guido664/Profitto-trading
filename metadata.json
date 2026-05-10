@@ -1,0 +1,6 @@
+{
+  "name": "Trading Profit Calculator",
+  "description": "Calculate gross and net trading profits with a 26% tax deduction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
