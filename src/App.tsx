@@ -300,11 +300,18 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 flex justify-between items-center text-xl">
-                <span className="font-bold text-neutral-800">Profitto Netto</span>
-                <span className={`font-bold ${isProfit ? 'text-emerald-600' : 'text-red-600'}`}>
-                  {formatCurrency(netProfit)}
-                </span>
+              <div className="pt-4 border-t border-neutral-200">
+                <div className="flex justify-between items-center text-xl">
+                  <span className="font-bold text-neutral-800">Profitto Netto</span>
+                  <span className={`font-bold ${isProfit ? 'text-emerald-600' : 'text-red-600'}`}>
+                    {formatCurrency(netProfit)}
+                  </span>
+                </div>
+                {totalCapitalOut > 0 ? (
+                  <div className={`text-right text-xs font-semibold mt-1.5 ${netProfit >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+                    {netProfit >= 0 ? '+' : ''}{((netProfit / totalCapitalOut) * 100).toFixed(2)}% rispetto al capitale in uscita
+                  </div>
+                ) : null}
               </div>
             </div>
             
